@@ -1,0 +1,55 @@
+{
+  "entities": {
+    "Subscription": {
+      "title": "Subscription",
+      "description": "Authenticated user's active altroxx subscription tier and app quota.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the subscription owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "planId": {
+          "type": "string",
+          "description": "Subscription tier identifier.",
+          "enum": ["altro-max", "altroxx-speed", "alt-bypass", "altroxx-unlimited"],
+          "maxLength": 32
+        },
+        "planName": {
+          "type": "string",
+          "description": "Display name of the selected subscription tier.",
+          "enum": ["Altro Max", "Altroxx speed", "Alt bypass", "Altroxx Unlimited"],
+          "maxLength": 32
+        },
+        "priceUsd": {
+          "type": "number",
+          "description": "Monthly tier price in USD."
+        },
+        "appLimit": {
+          "type": "number",
+          "description": "Included number of apps in the tier."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the subscription record was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the subscription record was last updated."
+        }
+      },
+      "required": ["uid", "planId", "planName", "priceUsd", "appLimit", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/subscriptions/{userId}": {
+      "schema": { "$ref": "#/entities/Subscription" },
+      "description": "Per-user subscription document keyed by Firebase Auth UID."
+    }
+  }
+}

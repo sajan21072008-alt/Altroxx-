@@ -1,0 +1,332 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-obsidian: #060708;
+  --color-graphite: #0c0e11;
+  --color-graphite-elevated: #121519;
+  --color-hairline: #1b1f25;
+  --color-lime-acid: #ceff00;
+  --color-lime-hover: #dcff4d;
+  --color-lime-muted: #9ec400;
+  --color-whx-bg: #f9fafb;
+  --color-whx-fg: #171717;
+  --color-whx-primary: #0076f2;
+  --color-whx-primary-hover: #0066d6;
+  --color-whx-border: #dfe1e5;
+  --color-whx-muted: #f3f5f9;
+}
+
+:root {
+  color-scheme: light;
+  --ax-bg: oklch(98.5% 0.002 264);
+  --ax-fg: oklch(20.5% 0 0);
+  --ax-scroll: #cfd2d8;
+  --ax-scroll-hover: #a1a5ad;
+  --ax-prose-body: #2e3035;
+  --ax-prose-heading: oklch(20.5% 0 0);
+  --ax-prose-strong: oklch(20.5% 0 0);
+  --ax-prose-accent: oklch(58% 0.21 255);
+  --ax-prose-accent-hover: #0066d6;
+  --ax-prose-quote-bg: oklch(100% 0 0);
+  --ax-prose-quote-border: oklch(91% 0.005 264);
+  --ax-prose-quote-text: #5a5d64;
+  --ax-prose-th-bg: oklch(97% 0.005 264);
+  --ax-prose-th-border: oklch(91% 0.005 264);
+  --ax-prose-td-border: oklch(91% 0.005 264);
+  --ax-prose-td-text: #2e3035;
+  --ax-prose-hr: oklch(91% 0.005 264);
+  --ax-caret: oklch(58% 0.21 255);
+}
+
+.dark {
+  color-scheme: dark;
+  --ax-bg: #060708;
+  --ax-fg: #f4f6f8;
+  --ax-scroll: #23282f;
+  --ax-scroll-hover: #343b45;
+  --ax-prose-body: #e6eaef;
+  --ax-prose-heading: #ffffff;
+  --ax-prose-strong: #ffffff;
+  --ax-prose-accent: #ceff00;
+  --ax-prose-accent-hover: #dcff4d;
+  --ax-prose-quote-bg: #111417;
+  --ax-prose-quote-border: #22272d;
+  --ax-prose-quote-text: #b7c0ca;
+  --ax-prose-th-bg: #111417;
+  --ax-prose-th-border: #22272d;
+  --ax-prose-td-border: #1a1e23;
+  --ax-prose-td-text: #d0d7df;
+  --ax-prose-hr: #22272d;
+  --ax-caret: #ceff00;
+}
+
+html,
+body {
+  font-family: var(--font-sans);
+  background-color: var(--ax-bg);
+  color: var(--ax-fg);
+  letter-spacing: 0.01em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--ax-scroll);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ax-scroll-hover);
+}
+
+/* Clean Markdown typography for agent messages */
+.altroxx-prose {
+  min-width: 0;
+  max-width: 100%;
+  font-size: 0.9375rem;
+  line-height: 1.68;
+  color: var(--ax-prose-body);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.altroxx-prose pre code {
+  white-space: pre;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.altroxx-prose > *:first-child {
+  margin-top: 0;
+}
+
+.altroxx-prose > *:last-child {
+  margin-bottom: 0;
+}
+
+.altroxx-prose p {
+  margin: 0.65rem 0;
+}
+
+.altroxx-prose h1,
+.altroxx-prose h2,
+.altroxx-prose h3 {
+  font-family: var(--font-display);
+  color: var(--ax-prose-heading);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.altroxx-prose h1 {
+  font-size: 1.25rem;
+}
+
+.altroxx-prose h2 {
+  font-size: 1.1rem;
+}
+
+.altroxx-prose h3 {
+  font-size: 1rem;
+}
+
+.altroxx-prose ul,
+.altroxx-prose ol {
+  margin: 0.65rem 0;
+  padding-left: 1.35rem;
+}
+
+.altroxx-prose ul {
+  list-style-type: disc;
+}
+
+.altroxx-prose ol {
+  list-style-type: decimal;
+}
+
+.altroxx-prose li {
+  margin: 0.3rem 0;
+}
+
+.altroxx-prose li::marker {
+  color: var(--ax-prose-accent);
+}
+
+.altroxx-prose strong {
+  color: var(--ax-prose-strong);
+  font-weight: 600;
+}
+
+.altroxx-prose a {
+  color: var(--ax-prose-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.altroxx-prose a:hover {
+  color: var(--ax-prose-accent-hover);
+}
+
+.altroxx-prose blockquote {
+  margin: 0.85rem 0;
+  padding: 0.75rem 1rem;
+  background-color: var(--ax-prose-quote-bg);
+  border: 1px solid var(--ax-prose-quote-border);
+  border-radius: 0.5rem;
+  color: var(--ax-prose-quote-text);
+}
+
+.altroxx-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.altroxx-prose th {
+  text-align: left;
+  background-color: var(--ax-prose-th-bg);
+  color: var(--ax-prose-heading);
+  font-weight: 600;
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid var(--ax-prose-th-border);
+}
+
+.altroxx-prose td {
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid var(--ax-prose-td-border);
+  color: var(--ax-prose-td-text);
+}
+
+.altroxx-prose tr:last-child td {
+  border-bottom: none;
+}
+
+.altroxx-prose hr {
+  border: none;
+  border-top: 1px solid var(--ax-prose-hr);
+  margin: 1rem 0;
+}
+
+@keyframes altroxx-orbit-spin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.altroxx-border-beam {
+  animation: altroxx-orbit-spin 5.5s linear infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+@keyframes altroxx-think-ramp {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(1800deg);
+  }
+}
+
+@keyframes altroxx-think-extreme {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.altroxx-think-spin {
+  animation:
+    altroxx-think-ramp 5s cubic-bezier(0.72, 0, 0.88, 0.32) 1 forwards,
+    altroxx-think-extreme 0.18s linear 5s infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+@keyframes altroxx-caret-breathe {
+  0%,
+  100% {
+    opacity: 0.95;
+  }
+  50% {
+    opacity: 0.28;
+  }
+}
+
+.altroxx-prose-streaming > p:nth-last-child(2) {
+  display: inline;
+  margin-bottom: 0;
+}
+
+.altroxx-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  margin-left: 3px;
+  vertical-align: -0.14em;
+  border-radius: 1px;
+  background-color: var(--ax-caret);
+  animation: altroxx-caret-breathe 1.05s ease-in-out infinite;
+  will-change: opacity;
+}
+
+@keyframes altroxx-dot-breathe {
+  0%,
+  100% {
+    opacity: 0.95;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.82);
+  }
+}
+
+.altroxx-dot-breathe {
+  animation: altroxx-dot-breathe 1.4s ease-in-out infinite;
+  will-change: opacity, transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

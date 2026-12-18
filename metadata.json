@@ -1,0 +1,6 @@
+{
+  "name": "altroxx",
+  "description": "Dark acid-lime AI agent chat platform for multi-turn reasoning, coding, research, and structured problem solving.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,73 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isOwner(userId) {
+      return isVerified() && request.auth.uid == userId;
+    }
+
+    function isValidSubscriptionTier(data) {
+      return (
+        (data.planId == 'altro-max' && data.planName == 'Altro Max' && data.priceUsd == 5 && data.appLimit == 1) ||
+        (data.planId == 'altroxx-speed' && data.planName == 'Altroxx speed' && data.priceUsd == 40 && data.appLimit == 10) ||
+        (data.planId == 'alt-bypass' && data.planName == 'Alt bypass' && data.priceUsd == 80 && data.appLimit == 100) ||
+        (data.planId == 'altroxx-unlimited' && data.planName == 'Altroxx Unlimited' && data.priceUsd == 799 && data.appLimit == -1)
+      );
+    }
+
+    function isValidSubscription(data) {
+      return data.keys().hasAll(['uid', 'planId', 'planName', 'priceUsd', 'appLimit', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['uid', 'planId', 'planName', 'priceUsd', 'appLimit', 'createdAt', 'updatedAt']) &&
+        data.uid is string && data.uid.size() >= 1 && data.uid.size() <= 128 && data.uid == request.auth.uid &&
+        data.planId is string && data.planId.size() <= 32 &&
+        data.planName is string && data.planName.size() <= 32 &&
+        data.priceUsd is number &&
+        data.appLimit is number &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp &&
+        isValidSubscriptionTier(data);
+    }
+
+    match /subscriptions/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+      allow create: if isValidId(userId) &&
+        isOwner(userId) &&
+        isValidSubscription(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(userId) &&
+        isOwner(userId) &&
+        isValidSubscription(incoming()) &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['planId', 'planName', 'priceUsd', 'appLimit', 'updatedAt']) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time;
+      allow delete: if isValidId(userId) && isOwner(userId);
+    }
+  }
+}

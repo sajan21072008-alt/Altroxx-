@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>altroxx — Intelligent Agent Chat Workspace</title>
+    <meta name="description" content="Intelligent AI agent chat platform for multi-turn reasoning, coding, live previews, and app building." />
+    <meta property="og:title" content="altroxx — Intelligent Agent Chat Workspace" />
+    <meta property="og:description" content="Intelligent AI agent chat platform for multi-turn reasoning, coding, live previews, and app building." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('altroxx_theme_v1');
+          if (saved === 'light') {
+            document.documentElement.classList.remove('dark');
+            document.documentElement.style.colorScheme = 'light';
+          } else {
+            document.documentElement.classList.add('dark');
+            document.documentElement.style.colorScheme = 'dark';
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body class="bg-[#F9FAFB] text-[#171717] antialiased selection:bg-[#0076F2] selection:text-white dark:bg-[#060708] dark:text-[#F4F6F8] dark:selection:bg-[#CEFF00] dark:selection:text-[#060708]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
